@@ -8,16 +8,30 @@ public class FeeCalculator {
         double fee = 0;
 
         // calculate price for adults
-        if ((visitor.age > 14) && (TicketType.HALF_DAY == ticketType)) {
-            fee = ADULT_PRICE_BASE * 0.6;
-        } else if ((visitor.age > 14) && (TicketType.FULL_DAY == ticketType)) {
-            fee = ADULT_PRICE_BASE * 1.2;
+        if (visitor.age > 14) {
+            fee = calculateAdultFee(ticketType, fee);
         }
 
         // calculate price for children
-        if ((visitor.age <= 14) && (TicketType.HALF_DAY == ticketType)) {
+        if (visitor.age <= 14) {
+            fee = calculateChildFee(ticketType, fee);
+        }
+        return fee;
+    }
+
+    private static double calculateAdultFee(TicketType ticketType, double fee) {
+        if (TicketType.HALF_DAY == ticketType) {
+            fee = ADULT_PRICE_BASE * 0.6;
+        } else if (TicketType.FULL_DAY == ticketType) {
+            fee = ADULT_PRICE_BASE * 1.2;
+        }
+        return fee;
+    }
+
+    private static double calculateChildFee(TicketType ticketType, double fee) {
+        if (TicketType.HALF_DAY == ticketType) {
             fee = CHILD_PRICE_BASE * 0.2;
-        } else if ((visitor.age <= 14) && (TicketType.FULL_DAY == ticketType)) {
+        } else if (TicketType.FULL_DAY == ticketType) {
             fee = CHILD_PRICE_BASE * 0.5;
         }
         return fee;
