@@ -44,4 +44,15 @@ class FeeCalculatorTest {
         //THEN
         assertThat(actualFee).isEqualTo(60.0);
     }
+
+    @Test
+    public void for_age_above_14_FULL_DAY_should_calculate_120()
+    {
+        //GIVEN
+        Visitor adult = new Visitor(20);
+        //WHEN
+        double actualFee = FeeCalculator.calculateFee(adult, TicketType.FULL_DAY);
+        //THEN
+        assertThat(actualFee).isEqualTo(120.0);
+    }
 }
