@@ -2,6 +2,7 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.catchException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -54,5 +55,33 @@ class FeeCalculatorTest {
         double actualFee = FeeCalculator.calculateFee(adult, TicketType.FULL_DAY);
         //THEN
         assertThat(actualFee).isEqualTo(120.0);
+    }
+
+    @Test
+    public void should_throw_exception_when_ticketType_not_supported_for_age_above_14()
+    {
+        //GIVEN
+        Visitor adult = new Visitor(20);
+        // WHEN
+        IllegalArgumentException erreur = (IllegalArgumentException)catchException (()->FeeCalculator.calculateFee(adult, TicketType.WEEK) );
+        // THEN
+        assertThat(erreur)
+                .isNotNull()
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("TicketType not supported");
+    }
+
+    @Test
+    public void should_throw_exception_when_ticketType_not_supported_for_age_under_14()
+    {
+        //GIVEN
+        Visitor child = new Visitor(10);
+        // WHEN
+        IllegalArgumentException erreur = (IllegalArgumentException)catchException (()->FeeCalculator.calculateFee(child, TicketType.WEEK) );
+        // THEN
+        assertThat(erreur)
+                .isNotNull()
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("TicketType not supported");
     }
 }
