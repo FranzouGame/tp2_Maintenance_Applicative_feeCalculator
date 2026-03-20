@@ -15,6 +15,6 @@ public class ChildFeeStrategy implements FeeStrategy {
 
     @Override
     public boolean accept(Visitor visitor) {
-        return false;
+        return (visitor.getAge() <= ADULT_EXCLUSIVE_LIMIT);
     }
 }
